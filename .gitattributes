@@ -1,0 +1,5 @@
+* text=auto
+*.cmd text eol=crlf
+*.png binary
+# Keep the model byte streams identical to the hashes in the threshold tables.
+models/*.json -text

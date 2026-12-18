@@ -1,0 +1,535 @@
+{
+  "model_id": "middle-dip-standard-20261012-c4728a45fc37",
+  "pose_deg": [
+    0,
+    90,
+    0
+  ],
+  "pose_convention": "A2",
+  "motors": [
+    {
+      "name": "index_mcp_flexion",
+      "label": "食指 MCP",
+      "slot": 13,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -8.452112590606209,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "large",
+        "label": "大电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 8.452112590606209,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -8.452112590606209
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/large_thrust.csv",
+        "source_sha256": "02d82ccf296cb210b7ac85c785b04afa89b0325ab6812c689c34c7b8b63db12e",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "index_mcp_swing",
+      "label": "食指 侧摆",
+      "slot": 15,
+      "position_scale": 1,
+      "position_offset": 0.0,
+      "feedback_scale": 1,
+      "hardware_limits": [
+        -20.05352282957881,
+        20.05352282957881
+      ],
+      "force_constant": null,
+      "ff_limit_a": 0.5,
+      "unit": "Nm/A",
+      "constant_locked": false
+    },
+    {
+      "name": "index_pip_flexion",
+      "label": "食指 PIP",
+      "slot": 12,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -5.908726589747809,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "medium",
+        "label": "中电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 5.908726589747809,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -5.908726589747809
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/medium_thrust.csv",
+        "source_sha256": "da1aa4fa24ddca5e806ca45b1870e9a5dae4584fb29a8d3a9983e169f1c47933",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "index_dip_flexion",
+      "label": "食指 DIP",
+      "slot": 11,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -2.7538381426104195,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "small",
+        "label": "小电机",
+        "selection": "三个位置算术平均",
+        "preset_N_per_A": 2.7538381426104195,
+        "feedback_per_test_command_sign": -1,
+        "signed_fit_slopes_N_per_A": [
+          2.2997596344163203,
+          4.090254898777197,
+          1.8714998946377401
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/small_thrust.csv",
+        "source_sha256": "23129604bc39b48554493ae40c17b83f3742b84cb809ae660947c3dfedaf2028",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "middle_mcp_flexion",
+      "label": "中指 MCP",
+      "slot": 10,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -8.452112590606209,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "large",
+        "label": "大电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 8.452112590606209,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -8.452112590606209
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/large_thrust.csv",
+        "source_sha256": "02d82ccf296cb210b7ac85c785b04afa89b0325ab6812c689c34c7b8b63db12e",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "middle_mcp_swing",
+      "label": "中指 侧摆",
+      "slot": 14,
+      "position_scale": 1,
+      "position_offset": 0.0,
+      "feedback_scale": 1,
+      "hardware_limits": [
+        -20.05352282957881,
+        20.05352282957881
+      ],
+      "force_constant": null,
+      "ff_limit_a": 0.5,
+      "unit": "Nm/A",
+      "constant_locked": false
+    },
+    {
+      "name": "middle_pip_flexion",
+      "label": "中指 PIP",
+      "slot": 9,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -5.908726589747809,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "medium",
+        "label": "中电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 5.908726589747809,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -5.908726589747809
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/medium_thrust.csv",
+        "source_sha256": "da1aa4fa24ddca5e806ca45b1870e9a5dae4584fb29a8d3a9983e169f1c47933",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "middle_dip_flexion",
+      "label": "中指 DIP",
+      "slot": 8,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -2.7538381426104195,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "small",
+        "label": "小电机",
+        "selection": "三个位置算术平均",
+        "preset_N_per_A": 2.7538381426104195,
+        "feedback_per_test_command_sign": -1,
+        "signed_fit_slopes_N_per_A": [
+          2.2997596344163203,
+          4.090254898777197,
+          1.8714998946377401
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/small_thrust.csv",
+        "source_sha256": "23129604bc39b48554493ae40c17b83f3742b84cb809ae660947c3dfedaf2028",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "ring_mcp_flexion",
+      "label": "无名指 MCP",
+      "slot": 5,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -8.452112590606209,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "large",
+        "label": "大电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 8.452112590606209,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -8.452112590606209
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/large_thrust.csv",
+        "source_sha256": "02d82ccf296cb210b7ac85c785b04afa89b0325ab6812c689c34c7b8b63db12e",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "ring_mcp_swing",
+      "label": "无名指 侧摆",
+      "slot": 7,
+      "position_scale": 1,
+      "position_offset": 0.0,
+      "feedback_scale": 1,
+      "hardware_limits": [
+        -20.05352282957881,
+        20.05352282957881
+      ],
+      "force_constant": null,
+      "ff_limit_a": 0.5,
+      "unit": "Nm/A",
+      "constant_locked": false
+    },
+    {
+      "name": "ring_pip_flexion",
+      "label": "无名指 PIP",
+      "slot": 4,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -5.908726589747809,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "medium",
+        "label": "中电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 5.908726589747809,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -5.908726589747809
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/medium_thrust.csv",
+        "source_sha256": "da1aa4fa24ddca5e806ca45b1870e9a5dae4584fb29a8d3a9983e169f1c47933",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "ring_dip_flexion",
+      "label": "无名指 DIP",
+      "slot": 3,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -2.7538381426104195,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "small",
+        "label": "小电机",
+        "selection": "三个位置算术平均",
+        "preset_N_per_A": 2.7538381426104195,
+        "feedback_per_test_command_sign": -1,
+        "signed_fit_slopes_N_per_A": [
+          2.2997596344163203,
+          4.090254898777197,
+          1.8714998946377401
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/small_thrust.csv",
+        "source_sha256": "23129604bc39b48554493ae40c17b83f3742b84cb809ae660947c3dfedaf2028",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "little_mcp_flexion",
+      "label": "小指 MCP",
+      "slot": 2,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -8.452112590606209,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "large",
+        "label": "大电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 8.452112590606209,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -8.452112590606209
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/large_thrust.csv",
+        "source_sha256": "02d82ccf296cb210b7ac85c785b04afa89b0325ab6812c689c34c7b8b63db12e",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "little_mcp_swing",
+      "label": "小指 侧摆",
+      "slot": 6,
+      "position_scale": 1,
+      "position_offset": 0.0,
+      "feedback_scale": 1,
+      "hardware_limits": [
+        -20.05352282957881,
+        20.05352282957881
+      ],
+      "force_constant": null,
+      "ff_limit_a": 0.5,
+      "unit": "Nm/A",
+      "constant_locked": false
+    },
+    {
+      "name": "little_pip_flexion",
+      "label": "小指 PIP",
+      "slot": 1,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -5.908726589747809,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "medium",
+        "label": "中电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 5.908726589747809,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -5.908726589747809
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/medium_thrust.csv",
+        "source_sha256": "da1aa4fa24ddca5e806ca45b1870e9a5dae4584fb29a8d3a9983e169f1c47933",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "little_dip_flexion",
+      "label": "小指 DIP",
+      "slot": 0,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -2.7538381426104195,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "small",
+        "label": "小电机",
+        "selection": "三个位置算术平均",
+        "preset_N_per_A": 2.7538381426104195,
+        "feedback_per_test_command_sign": -1,
+        "signed_fit_slopes_N_per_A": [
+          2.2997596344163203,
+          4.090254898777197,
+          1.8714998946377401
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/small_thrust.csv",
+        "source_sha256": "23129604bc39b48554493ae40c17b83f3742b84cb809ae660947c3dfedaf2028",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "thumb_rot1",
+      "label": "拇指 回转1",
+      "slot": 19,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": 1,
+      "hardware_limits": [
+        -180.0,
+        180.0
+      ],
+      "force_constant": null,
+      "ff_limit_a": 0.5,
+      "unit": "Nm/A",
+      "constant_locked": false
+    },
+    {
+      "name": "thumb_rot2",
+      "label": "拇指 回转2",
+      "slot": 18,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": 1,
+      "hardware_limits": [
+        -180.0,
+        180.0
+      ],
+      "force_constant": null,
+      "ff_limit_a": 0.5,
+      "unit": "Nm/A",
+      "constant_locked": false
+    },
+    {
+      "name": "thumb_f2_flexion",
+      "label": "拇指 MCP",
+      "slot": 17,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -8.452112590606209,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "large",
+        "label": "大电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 8.452112590606209,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -8.452112590606209
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/large_thrust.csv",
+        "source_sha256": "02d82ccf296cb210b7ac85c785b04afa89b0325ab6812c689c34c7b8b63db12e",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    },
+    {
+      "name": "thumb_f1_flexion",
+      "label": "拇指 PIP",
+      "slot": 16,
+      "position_scale": 1,
+      "position_offset": 0,
+      "feedback_scale": -1,
+      "hardware_limits": [
+        0.0,
+        40.0
+      ],
+      "force_constant": -5.908726589747809,
+      "ff_limit_a": 0.5,
+      "unit": "N/A",
+      "calibration_source": {
+        "id": "bench-fixed-20261027",
+        "motor_size": "medium",
+        "label": "中电机",
+        "selection": "中央位置",
+        "preset_N_per_A": 5.908726589747809,
+        "feedback_per_test_command_sign": 1,
+        "signed_fit_slopes_N_per_A": [
+          -5.908726589747809
+        ],
+        "source_file": "config/calibration_sources/bench-20261027/medium_thrust.csv",
+        "source_sha256": "da1aa4fa24ddca5e806ca45b1870e9a5dae4584fb29a8d3a9983e169f1c47933",
+        "assignment_basis": "按用户给定 MCP=大、PIP=中、DIP=小的关节对应关系；本机规格与方向仍需核对"
+      },
+      "constant_locked": true
+    }
+  ]
+}

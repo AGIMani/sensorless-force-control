@@ -1,0 +1,64 @@
+<!-- A3_CURRENT_MONITOR_BEGIN -->
+<main id="currentPage" class="hide">
+<section class="panel"><div class="toolbar"><h2 style="margin:0">力控抓握 · 电流监测</h2><span class="spacer"></span><label class="file-button">读取此次监测 JSON<input id="cmFile" type="file" accept=".json,application/json"></label><button id="cmLive">连接上位机实时数据</button></div>
+<p class="muted">只查看电流，不控制运动。每次显示一根手指，各关节分图比较预测与实测；鼠标悬停查看对应时间的完整采样值。</p>
+<div class="toolbar"><label>查看手指 <select id="cmFinger" aria-label="电流监测手指"></select></label><button id="cmReset">恢复全图</button><span id="cmStatus" role="status"></span></div>
+<div id="cmMeta" class="small muted" style="margin-top:12px"></div>
+<div class="legend" style="margin-top:12px"><span><i style="background:#008b7b"></i>基准预测电流（EMA）</span><span><i style="background:#1672ce"></i>实际电流（同样 EMA）</span><span><i style="background:#a1aab5"></i>原始实测电流</span></div>
+<p class="small muted">50 Hz 保存原始采样点；预测预热 125 帧（约 2.5 秒），预热及真实缺测保留缺口。左键拖动选择时间范围放大，双击或点“恢复全图”还原。单位沿用模型训练数据，不换算成力。</p>
+</section>
+<div id="cmCharts" style="display:grid;grid-template-columns:1fr;gap:0"></div>
+<section class="panel"><h2>鼠标所指时间 · 当前手指</h2><div id="cmTime" class="small muted">移动到任意曲线上查看</div><div class="scroll"><table><thead><tr><th>电机</th><th>基准预测 EMA</th><th>实际 EMA</th><th>原始实际</th><th>实际−预测</th><th>位置 mm</th><th>温度 °C</th></tr></thead><tbody id="cmRows"></tbody></table></div><div id="cmQuality" class="small muted" style="margin-top:10px"></div></section>
+<section class="panel"><details><summary>此次监测的模型和姿态配置（只读）</summary><pre id="cmDetails"></pre></details></section>
+</main>
+<style>#cmCharts canvas{height:265px;touch-action:none;user-select:none;cursor:crosshair}#cmCharts .cm-tip{font:12px/1.7 Consolas,"Microsoft YaHei UI",monospace;white-space:pre-wrap;min-height:42px;margin-top:8px;color:#314c64}#cmCharts h2{margin-bottom:5px}</style>
+<script>
+(()=>{
+ 'use strict';
+ const el=id=>document.getElementById(id),names={index:'食指',middle:'中指',ring:'无名指',pinky:'小指',thumb:'拇指'};
+ const state={session:{},samples:[],run:'',next:0,live:false,busy:false,hover:null,range:null,views:[],file:''};
+ const fmt=n=>typeof n==='number'&&Number.isFinite(n)?n.toFixed(3):'—';
+ const finite=n=>typeof n==='number'&&Number.isFinite(n);
+ function currentTab(on){el('historyPage').classList.toggle('hide',on);el('currentPage').classList.toggle('hide',!on);el('cmTabHistory').disabled=!on;el('cmTabCurrent').disabled=on;document.querySelector('header > .file-button').classList.toggle('hide',on);if(on)requestAnimationFrame(draw);else window.dispatchEvent(new Event('resize'));}
+ el('cmTabHistory').onclick=()=>currentTab(false);el('cmTabCurrent').onclick=()=>currentTab(true);
+ function available(){return state.session.groups||Object.keys(state.samples.find(s=>s.fingers)?.fingers||{});}
+ function setup(){const old=el('cmFinger').value;el('cmFinger').replaceChildren();for(const group of available()){const o=document.createElement('option');o.value=group;o.textContent=names[group]||group;el('cmFinger').append(o);}if(available().includes(old))el('cmFinger').value=old;
+  el('cmDetails').textContent=JSON.stringify(state.session,null,2);const m=state.session.model||{};el('cmMeta').textContent=`${state.file||'上位机实时监测'} · 采样 ${state.session.sample_hz||50} Hz · 模型 ${m.route||'—'} · ${state.session.started_at||''} · 电流单位：原始训练单位`;
+  build();}
+ function axes(){const g=el('cmFinger').value;return state.session.prediction_axes?.[g]||state.samples.find(s=>s.fingers?.[g])?.fingers[g].motors.map(m=>m.id)||[];}
+ function build(){state.range=null;state.hover=null;state.views=[];el('cmCharts').replaceChildren();for(const [index,id]of axes().entries()){const panel=document.createElement('section');panel.className='panel';const h=document.createElement('h2');h.textContent=(id==='S16'?'PIP':id==='S17'?'MCP':['DIP','PIP','MCP'][index])+' · '+id+' · '+(names[el('cmFinger').value]||'');const c=document.createElement('canvas');c.setAttribute('aria-label',h.textContent+'预测与实际电流');const tip=document.createElement('div');tip.className='cm-tip';panel.append(h,c,tip);el('cmCharts').append(panel);const view={c,tip,id,index,drag:null};state.views.push(view);
+   c.onpointermove=e=>{const x=point(view,e);if(view.drag)view.drag.end=x;state.hover=timeAt(view,x);draw();};
+   c.onpointerdown=e=>{if(e.button!==0||!view.geom)return;const x=point(view,e);if(x<view.geom.L||x>view.geom.R)return;view.drag={start:x,end:x};c.setPointerCapture(e.pointerId);e.preventDefault();};
+   c.onpointerup=e=>{if(!view.drag)return;const d=view.drag;view.drag=null;if(Math.abs(d.end-d.start)>5){const a=timeAt(view,d.start),b=timeAt(view,d.end);state.range=[Math.min(a,b),Math.max(a,b)];}if(c.hasPointerCapture(e.pointerId))c.releasePointerCapture(e.pointerId);draw();};
+   c.onpointercancel=()=>{view.drag=null;draw();};c.onpointerleave=()=>{if(!view.drag){state.hover=null;draw();}};c.ondblclick=()=>{state.range=null;draw();};
+  }draw();}
+ function point(v,e){return e.clientX-v.c.getBoundingClientRect().left;}
+ function timeAt(v,x){const p=v.geom;if(!p)return null;return p.lo+Math.max(0,Math.min(1,(x-p.L)/(p.R-p.L)))*(p.hi-p.lo);}
+ function nearest(t){const a=state.samples;if(!a.length)return null;let l=0,r=a.length-1;while(l<r){let m=(l+r)>>1;if(a[m].t_s<t)l=m+1;else r=m;}if(l>0&&Math.abs(a[l-1].t_s-t)<Math.abs(a[l].t_s-t))l--;return a[l];}
+ function motor(sample,v){return sample?.fingers?.[el('cmFinger').value]?.motors?.find(m=>m.id===v.id);}
+ function renderView(v){const a=state.samples,c=v.c,w=Math.max(300,c.getBoundingClientRect().width),h=265,dpr=window.devicePixelRatio||1;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const ctx=c.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.font='12px system-ui';ctx.fillStyle='#62758a';
+  if(!a.length){ctx.fillText('等待数据；可在上位机开始监测，或读取已保存 JSON',65,125);return;}
+  let lo=state.range?.[0]??a[0].t_s,hi=state.range?.[1]??a.at(-1).t_s;if(hi<=lo)hi=lo+.02;
+  const rows=a.filter(s=>s.t_s>=lo&&s.t_s<=hi);let low=Infinity,high=-Infinity;for(const s of rows){const m=motor(s,v);for(const key of ['actual_raw','actual_ema','predicted']){const x=m?.[key];if(finite(x)){low=Math.min(low,x);high=Math.max(high,x);}}}
+  const good=Number.isFinite(low);if(!good){low=-1;high=1;}const pad=Math.max((high-low)*.08,.01);low-=pad;high+=pad;
+  const L=78,R=w-22,T=16,B=h-32;v.geom={L,R,T,B,lo,hi};const X=t=>L+(t-lo)/(hi-lo)*(R-L),Y=y=>B-(y-low)/(high-low)*(B-T);
+  for(let i=0;i<=4;i++){const y=T+(B-T)*i/4;ctx.strokeStyle='#e1eaf1';ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();ctx.textAlign='right';ctx.fillStyle='#62758a';ctx.fillText(fmt(high-(high-low)*i/4),L-9,y+4);ctx.textAlign='center';ctx.fillText((lo+(hi-lo)*i/4).toFixed(2)+'s',L+(R-L)*i/4,B+22);}
+  ctx.save();ctx.beginPath();ctx.rect(L,T,R-L,B-T);ctx.clip();
+  // Draw every saved point, never interpolate a missing interval. Compare both
+  // receive and H7 clocks, epoch and drop counter, plus per-field validity.
+  for(const [key,color,width]of [['actual_raw','#a1aab5',.8],['actual_ema','#1672ce',1.45],['predicted','#008b7b',1.6]]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();let prev=null;for(const s of rows){const m=motor(s,v),value=m?.[key];if(!finite(value)){prev=null;continue;}const gap=!prev||s.epoch!==prev.epoch||s.queue_dropped!==prev.queue_dropped||s.t_s-prev.t_s>.06||s.source_s-prev.source_s>.06||s.source_s<=prev.source_s;if(gap)ctx.moveTo(X(s.t_s),Y(value));else ctx.lineTo(X(s.t_s),Y(value));prev=s;}ctx.stroke();}
+  if(finite(state.hover)){const s=nearest(state.hover);if(s&&s.t_s>=lo&&s.t_s<=hi){const m=motor(s,v);ctx.strokeStyle='#476b88';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(X(s.t_s),T);ctx.lineTo(X(s.t_s),B);ctx.stroke();ctx.setLineDash([]);for(const [key,color]of [['actual_ema','#1672ce'],['predicted','#008b7b']])if(finite(m?.[key])){ctx.fillStyle=color;ctx.beginPath();ctx.arc(X(s.t_s),Y(m[key]),3,0,Math.PI*2);ctx.fill();}v.tip.textContent=`时间 ${s.t_s.toFixed(4)} s · 预测 ${fmt(m?.predicted)} · 实际 EMA ${fmt(m?.actual_ema)} · 原始 ${fmt(m?.actual_raw)} · 差值 ${fmt(m?.residual)}`;}}
+  else v.tip.textContent=good?`${lo.toFixed(3)}–${hi.toFixed(3)} s · ${rows.length} 帧 · 鼠标悬停查看采样值`:'该电机暂无有效电流';
+  if(v.drag){ctx.fillStyle='#1672ce22';ctx.strokeStyle='#1672ce';const x=Math.min(v.drag.start,v.drag.end),dw=Math.abs(v.drag.end-v.drag.start);ctx.fillRect(x,T,dw,B-T);ctx.strokeRect(x,T,dw,B-T);}ctx.restore();
+ }
+ function details(){const sample=nearest(state.hover??state.samples.at(-1)?.t_s),g=sample?.fingers?.[el('cmFinger').value];el('cmRows').replaceChildren();if(!g)return;el('cmTime').textContent=`时间 ${sample.t_s.toFixed(4)} s · H7 ${sample.source_s.toFixed(3)} s · 源帧号 ${sample.seq}`;for(const m of g.motors){const tr=document.createElement('tr');for(const value of [m.label||m.id,fmt(m.predicted),fmt(m.actual_ema),fmt(m.actual_raw),fmt(m.residual),fmt(m.position),fmt(m.temperature_c)]){const td=document.createElement('td');td.textContent=value;tr.append(td);}el('cmRows').append(tr);}const reasons={ready:'预测可用',warming_up:'预热中',invalid_iq_telemetry:'实际电流缺测',invalid_kinematics_or_state:'运动遥测缺测或状态不支持',reported_protection_active:'设备上报保护激活',non_finite_prediction:'预测数值无效'};el('cmQuality').textContent=(reasons[g.reason]||g.reason)+` · 连续窗口 ${g.frames}/125`+(g.out_of_training_range?.length?' · 超出训练范围：'+g.out_of_training_range.join('、'):'');}
+ function draw(){if(el('currentPage').classList.contains('hide'))return;for(const v of state.views)renderView(v);details();}
+ el('cmFinger').onchange=build;el('cmReset').onclick=()=>{state.range=null;draw();};window.addEventListener('resize',draw);
+ el('cmFile').onchange=async()=>{const file=el('cmFile').files[0];if(!file)return;state.live=false;try{el('cmStatus').textContent='读取中…';const d=JSON.parse(await file.text());if(d.schema!=='a3_current_monitor_v1'||!Array.isArray(d.samples))throw Error('请选择上位机“电流监测”页面保存的 JSON');state.session=d.session||{};state.samples=d.samples;state.file=file.name;setup();el('cmStatus').textContent=`已读取 ${state.samples.length} 帧`;}catch(e){el('cmStatus').textContent='读取失败：'+e.message;}};
+ async function poll(){if(!state.live||state.busy)return;state.busy=true;try{const response=await fetch('/api/current?since='+state.next+'&run='+encodeURIComponent(state.run),{cache:'no-store'});if(!response.ok)throw Error('上位机接口不可用');const d=await response.json();if(!state.live)return;const changed=state.run!==d.session?.id;if(changed){state.run=d.session?.id||'';state.samples=[];state.next=0;state.session=d.session||{};state.file='';}if(d.start!==state.samples.length)throw Error('帧索引不连续，请重新连接');state.samples.push(...d.samples);state.next=d.next;state.session=d.session||{};if(changed||(!state.views.length&&available().length))setup();el('cmStatus').textContent=d.status+` · 网页已读 ${state.samples.length}/${d.total} 帧`;draw();}catch(e){el('cmStatus').textContent='实时连接中断：'+e.message+'；保留已接收数据';}finally{state.busy=false;}}
+ function connect(){if(location.protocol==='file:'){el('cmStatus').textContent='实时查看请点击上位机“打开 HTML 电流监测”；此处可读取已保存 JSON。';return;}state.live=true;state.run='';state.next=0;state.samples=[];poll();}
+ el('cmLive').onclick=connect;setInterval(poll,100);
+ const query=new URLSearchParams(location.search);currentTab(query.get('view')==='current');if(query.get('live')==='1')connect();
+})();
+</script>
+<!-- A3_CURRENT_MONITOR_END -->

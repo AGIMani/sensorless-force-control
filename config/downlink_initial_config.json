@@ -1,0 +1,41 @@
+{
+  "schema": "a3_downlink_initial_v1",
+  "linear_peak_mm_s": 10.0,
+  "rotary_peak_deg_s": 50.0,
+  "minimum_move_s": 2.0,
+  "rate_hz": 500,
+  "wave": "正弦",
+  "sine_mode": "单次",
+  "self_pos": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mit_position_output_deg": [
+    0.0,
+    70.0
+  ],
+  "mit_velocity_output_rpm": [
+    0.0,
+    0.0
+  ],
+  "mit_iq_a": [
+    0.0,
+    0.0
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "a3_kalman_defaults_v1",
+  "parameters": {
+    "horizon_ms": 100.0,
+    "replan_ms": 20.0,
+    "jump_sigma": 5.0,
+    "linear": {
+      "q": 40.0,
+      "r": 0.3,
+      "v_max": 30.0,
+      "a_max": 600.0,
+      "j_max": 60000.0,
+      "jump": 3.0
+    },
+    "rotary": {
+      "q": 4000.0,
+      "r": 0.04,
+      "v_max": 60.0,
+      "a_max": 600.0,
+      "j_max": 60000.0,
+      "jump": 5.0
+    }
+  }
+}
